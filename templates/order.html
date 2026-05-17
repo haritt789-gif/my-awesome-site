@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Заказ №{{ order.id }} — Avelin</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=DM+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0a090c;
+            --card: rgba(22, 20, 24, 0.95);
+            --border: rgba(255, 255, 255, 0.1);
+            --gold: #e8c89a;
+            --accent: #ff5c6c;
+            --text: #f5f1f3;
+            --muted: rgba(245, 241, 243, 0.65);
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: "DM Sans", system-ui, sans-serif;
+            color: var(--text);
+            background:
+                radial-gradient(ellipse at 50% -20%, rgba(120, 35, 50, 0.35), transparent 50%),
+                var(--bg);
+            padding: 32px 16px;
+        }
+        .wrap {
+            max-width: 520px;
+            margin: 0 auto;
+        }
+        h1 {
+            font-family: "Cormorant Garamond", Georgia, serif;
+            font-size: 2rem;
+            font-weight: 600;
+            margin: 0 0 8px;
+            background: linear-gradient(120deg, #fff, var(--accent), var(--gold));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .sub {
+            color: var(--muted);
+            font-size: 15px;
+            margin-bottom: 24px;
+        }
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 24px 48px rgba(0, 0, 0, 0.35);
+        }
+        ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        li {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            font-size: 14px;
+        }
+        li:last-child { border-bottom: none; }
+        .name { font-weight: 600; }
+        .total {
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-family: "Cormorant Garamond", serif;
+            font-size: 1.35rem;
+            font-weight: 600;
+            color: var(--gold);
+            text-align: right;
+        }
+        a.home {
+            display: inline-block;
+            margin-top: 24px;
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        a.home:hover { text-decoration: underline; }
+        .order-meta {
+            margin: 0 0 20px;
+            padding: 16px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            font-size: 14px;
+            line-height: 1.55;
+            color: var(--muted);
+        }
+        .order-meta strong {
+            color: var(--text);
+            font-weight: 600;
+        }
+        .order-meta p { margin: 0 0 8px; }
+        .order-meta p:last-child { margin-bottom: 0; }
+    </style>
+</head>
+<body>
+<div class="wrap">
+    <h1>Спасибо за заказ</h1>
+    <p class="sub">
+        Заказ №{{ order.id }} · {{ order.customer_name }}
+        {% if order.customer_email %} · {{ order.customer_email }}{% endif %}<br>
+        Мы уже начали сборку отправки.
+    </p>
+    {% if order.delivery_address or order.customer_phone or order.payment_card_last4 or order.get('delivery_method') or order.get('order_comment') or order.get('payment_method') %}
+    <div class="order-meta">
+        {% if order.get('delivery_method') %}
+        <p><strong>Доставка:</strong> {% if order.delivery_method == 'pickup' %}Самовывоз{% else %}Курьер{% endif %}</p>
+        {% endif %}
+        {% if order.delivery_address %}
+        <p><strong>Адрес:</strong> {{ order.delivery_address }}</p>
+        {% endif %}
+        {% if order.customer_phone %}
+        <p><strong>Телефон:</strong> {{ order.customer_phone }}</p>
+        {% endif %}
+        {% if order.get('order_comment') %}
+        <p><strong>Комментарий:</strong> {{ order.order_comment }}</p>
+        {% endif %}
+        {% if order.get('payment_method') %}
+        <p><strong>Оплата:</strong>
+            {% if order.payment_method == 'cod' %}Наличными при получении
+            {% elif order.payment_method == 'stripe' %}Онлайн (Stripe)
+            {% else %}Банковская карта{% endif %}
+        </p>
+        {% endif %}
+        {% if order.payment_card_last4 and order.payment_card_last4 != '0000' %}
+        <p><strong>Карта:</strong> •••• {{ order.payment_card_last4 }}
+            {% if order.payment_card_expiry %} · до {{ order.payment_card_expiry }}{% endif %}
+            {% if order.payment_card_holder %} · {{ order.payment_card_holder }}{% endif %}
+        </p>
+        {% endif %}
+    </div>
+    {% endif %}
+    <div class="card">
+        <ul>
+            {% for line in lines %}
+            <li>
+                <span class="name">{{ line.product_name }} × {{ line.qty }}</span>
+                <span>{{ line.line_total | int }} сум</span>
+            </li>
+            {% endfor %}
+        </ul>
+        <div class="total">Итого: {{ total | int }} сум</div>
+    </div>
+    <a class="home" href="/">← Вернуться в каталог</a>
+</div>
+</body>
+</html>

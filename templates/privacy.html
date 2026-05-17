@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Политика конфиденциальности — Avelin</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=DM+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0a090c;
+            --card: rgba(22, 20, 24, 0.95);
+            --border: rgba(255, 255, 255, 0.1);
+            --gold: #e8c89a;
+            --accent: #ff5c6c;
+            --text: #f5f1f3;
+            --muted: rgba(245, 241, 243, 0.65);
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: "DM Sans", system-ui, sans-serif;
+            color: var(--text);
+            background: radial-gradient(ellipse at 50% -20%, rgba(120, 35, 50, 0.35), transparent 50%), var(--bg);
+            padding: 32px 16px;
+            line-height: 1.6;
+        }
+        .wrap { max-width: 640px; margin: 0 auto; }
+        h1 {
+            font-family: "Cormorant Garamond", Georgia, serif;
+            font-size: 2rem;
+            font-weight: 600;
+            margin: 0 0 16px;
+            background: linear-gradient(120deg, #fff, var(--accent), var(--gold));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        h2 { font-size: 1.1rem; margin: 24px 0 10px; color: var(--gold); font-weight: 600; }
+        p { margin: 0 0 12px; color: var(--muted); font-size: 15px; }
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 22px 20px;
+            box-shadow: 0 24px 48px rgba(0, 0, 0, 0.35);
+        }
+        ul { margin: 0 0 12px; padding-left: 20px; color: var(--muted); font-size: 15px; }
+        li { margin-bottom: 6px; }
+        a.home {
+            display: inline-block;
+            margin-top: 24px;
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        a.home:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+<div class="wrap">
+    <h1>Политика конфиденциальности</h1>
+    <div class="card">
+        <p>Краткое описание того, как демо-магазин Avelin обрабатывает ваши данные. Текст носит информационный характер и не заменяет юридическую консультацию.</p>
+
+        <h2>Какие данные мы используем</h2>
+        <ul>
+            <li><strong>Аккаунт:</strong> имя, адрес электронной почты и хэш пароля на сервере.</li>
+            <li><strong>Заказ:</strong> имя, контакты, адрес доставки, способ доставки и оплаты, комментарий к заказу; при оплате картой — только последние 4 цифры и срок (не полный номер карты).</li>
+            <li><strong>Браузер:</strong> корзина, избранное и фото профиля могут храниться локально на вашем устройстве.</li>
+            <li><strong>Отзывы:</strong> текст отзыва, имя автора, при необходимости почта для модерации.</li>
+        </ul>
+
+        <h2>Цели обработки</h2>
+        <p>Оформление и выполнение заказа, вход в аккаунт, смена пароля, отображение каталога и отзывов, ограничение злоупотреблений (в т.ч. частота запросов к API).</p>
+
+        <h2>Передача третьим лицам</h2>
+        <p>Данные не продаются. Письма с кодами и онлайн-оплата могут обрабатываться выбранными вами сервисами (SMTP, Stripe) согласно их политикам, если вы настроили соответствующие ключи в окружении сервера.</p>
+
+        <h2>Хранение и удаление</h2>
+        <p>Вы можете удалить аккаунт в разделе «Конфиденциальность» в профиле (после подтверждения паролем). Заказы могут сохраняться для учёта; при необходимости обезличивания обратитесь к администратору сайта.</p>
+
+        <h2>Обновления</h2>
+        <p>Мы можем время от времени обновлять эту страницу. Рекомендуем периодически просматривать актуальную версию.</p>
+    </div>
+    <a class="home" href="/">← В каталог</a>
+</div>
+</body>
+</html>
